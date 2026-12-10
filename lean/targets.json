@@ -24,6 +24,30 @@
           "value": "这条猜想限定了特征多项式中可能出现非零系数的次数。对 $n\\ge 2$，该结论等价于 $x^{n-2}$ 整除 $\\chi_{M(n)}(x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree two is excluded. At k = n the target uses the signed constant coefficient, at k > n it uses zero, and n = 0 is covered.",
+        "correspondence": {
+          "conclusion": "For every admissible n and k the integer trace value is zero, in the direction asserted by the source conjecture.",
+          "correspondence": "The frozen matrix matches each source entry after adding one to both Fin indices. The standard trace coefficient identity gives the characteristic-coefficient formulation in the frozen target.",
+          "definitions": "The integer matrix is defined with one-based indices by the preceding COMMENTS item. The trace is expressed using the signed characteristic coefficient and the zero branch.",
+          "hypotheses": "Both orders are natural numbers and the sole guard is 2 < k. The test k ≤ n selects the coefficient expression within the conclusion.",
+          "reviewer": "site-review-lZqSW29C9-C0gALwVaY-5A38vBlODvoK8GrkcCek1sE",
+          "scope": "Only the higher-degree vanishing claim is registered here. The formula for the absolute second trace belongs to the preceding independent conjecture.",
+          "source_statement": "OEIS A322844 revision 68, COMMENTS second conjecture, asks for zero trace of the kth exterior power of M(n) when k exceeds two."
+        },
+        "dependencies": "The target imports Mathlib. The signed coefficient interpretation is recorded in the manuscript, and the fixed upstream declaration provides the matching existing proof.",
+        "domains": "The row and column indices are Fin n, the matrix entries and characteristic coefficients are integers, and both n and k are natural numbers.",
+        "evidence": {
+          "audit_sha256": "a90d7c744e5fd35bb367921cb100807846f5c43fbbc07825d36291ba322240ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "37a1268ffe15114bb876e7d6eea746ddb62c732767feb10738612895c68f16f2"
+        },
+        "nonvacuity": "The guarded coefficient case includes n = k = 3 and all orders n ≥ k ≥ 3. At n = 2 and k = 3 the zero branch also occurs.",
+        "preparer": "site-publication-933911dd2cd7be60c79d3749a63bb270c55b4edc",
+        "reviewer": "site-review-lZqSW29C9-C0gALwVaY-5A38vBlODvoK8GrkcCek1sE",
+        "source_sha256": "47fcfe69aace4b300f7743f65e60e8ffcfaf3f9fc2650999b4dffd769a7afcd4",
+        "target_digest": "f82b2a6956de5f5e7de9daf8b0aab4773f74f8befff6847ce67d3bc0316dd78a"
+      },
       "source": {
         "authors": [
           "Stefano Spezia"
@@ -34,7 +58,7 @@
         "revision": "933911dd2cd7be60c79d3749a63bb270c55b4edc",
         "sha256": "47fcfe69aace4b300f7743f65e60e8ffcfaf3f9fc2650999b4dffd769a7afcd4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f82b2a6956de5f5e7de9daf8b0aab4773f74f8befff6847ce67d3bc0316dd78a"
     }
   }
