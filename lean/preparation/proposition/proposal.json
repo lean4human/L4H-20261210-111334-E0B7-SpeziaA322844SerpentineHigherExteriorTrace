@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, let $M(n)$ be the $n\\times n$ integer matrix with entries given by the following formula for $1\\le i,j\\le n$.\n$$\nM(n)_{ij}=\n\\begin{cases}\nj+n(i-1), & i\\text{ odd},\\\\\nni-j+1, & i\\text{ even}.\n\\end{cases}\n$$",
+      "id": "serpentine_entries",
+      "lean_fragment": "def speziaSerpentineMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  if Odd (i.val + 1) then\n    ((j.val : ℤ) + 1) + (n : ℤ) * (((i.val : ℤ) + 1) - 1)\n  else\n    (n : ℤ) * ((i.val : ℤ) + 1) - ((j.val : ℤ) + 1) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every natural number $n$ and every natural number $k>2$,\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0 \\, ?\n$$",
+      "id": "higher_vanishing",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 2 < k →\n    (if k ≤ n then (-1 : ℤ) ^ k * (speziaSerpentineMatrix n).charpoly.coeff (n - k) else 0) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\chi_{M(n)}(x)=\\det(xI_n-M(n))$. For $k\\le n$, Lean expresses the exterior trace as $(-1)^k[x^{n-k}]\\chi_{M(n)}(x)$, where $[x^m]$ extracts the coefficient of $x^m$.",
+      "id": "characteristic_coefficient",
+      "lean_fragment": "(if k ≤ n then (-1 : ℤ) ^ k * (speziaSerpentineMatrix n).charpoly.coeff (n - k) else 0) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k>n$ the exterior power of $\\mathbb Z^n$ is the zero module, so the trace is $0$. The convention includes $n=0$.",
+      "id": "above_dimension_zero",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 2 < k →\n    (if k ≤ n then (-1 : ℤ) ^ k * (speziaSerpentineMatrix n).charpoly.coeff (n - k) else 0) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-933911dd2cd7be60c79d3749a63bb270c55b4edc",
+  "reading": {
+    "en": {
+      "contribution": "This target expresses the vanishing of every exterior trace above order two by an integer signed coefficient and a zero branch above the matrix dimension.",
+      "credit": "Stefano Spezia is credited for posing the conjecture in OEIS A322844. The fixed TrureTuring declaration supplies the existing Lean proof of the coefficient formulation.",
+      "motivation": "The question identifies which characteristic coefficients of the integer serpentine matrix survive as the matrix order varies.",
+      "statement": "For each natural number $n$, let $M(n)$ be the $n\\times n$ integer matrix with entries given by the following formula for $1\\le i,j\\le n$.\n$$\nM(n)_{ij}=\n\\begin{cases}\nj+n(i-1), & i\\text{ odd},\\\\\nni-j+1, & i\\text{ even}.\n\\end{cases}\n$$\nIs it true that for every natural number $n$ and every natural number $k>2$,\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0 \\, ?\n$$",
+      "title": "Spezia’s higher exterior trace conjecture for the serpentine matrix"
+    },
+    "zh": {
+      "contribution": "冻结命题用带符号的整数特征系数表达二阶以上外幂迹的消失，并对外幂阶数超出矩阵维数的情况显式取零。",
+      "credit": "猜想归于 OEIS A322844 条目的 Stefano Spezia。固定提交中的 TrureTuring 声明给出了该系数表述的现有 Lean 证明。",
+      "motivation": "这条猜想刻画整数蛇形矩阵的阶数变化时，哪些特征多项式系数可能非零。",
+      "statement": "对每个自然数 $n$，设 $M(n)$ 为按下式定义的 $n\\times n$ 整数矩阵，其中 $1\\le i,j\\le n$。\n$$\nM(n)_{ij}=\n\\begin{cases}\nj+n(i-1), & i\\text{ 为奇数},\\\\\nni-j+1, & i\\text{ 为偶数}.\n\\end{cases}\n$$\n是否对每个自然数 $n$ 和每个大于 $2$ 的自然数 $k$ 都有\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0 \\, ?\n$$",
+      "title": "Spezia 关于蛇形矩阵高阶外幂迹的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111334-E0B7-SpeziaA322844SerpentineHigherExteriorTrace",
+  "review_scope": {
+    "boundary_cases": "Degree two is excluded. At k = n the target uses the signed constant coefficient, at k > n it uses zero, and n = 0 is covered.",
+    "correspondence": {
+      "conclusion": "For every admissible n and k the integer trace value is zero, in the direction asserted by the source conjecture.",
+      "correspondence": "The frozen matrix matches each source entry after adding one to both Fin indices. The standard trace coefficient identity gives the characteristic-coefficient formulation in the frozen target.",
+      "definitions": "The integer matrix is defined with one-based indices by the preceding COMMENTS item. The trace is expressed using the signed characteristic coefficient and the zero branch.",
+      "hypotheses": "Both orders are natural numbers and the sole guard is 2 < k. The test k ≤ n selects the coefficient expression within the conclusion.",
+      "reviewer": "site-review-lZqSW29C9-C0gALwVaY-5A38vBlODvoK8GrkcCek1sE",
+      "scope": "Only the higher-degree vanishing claim is registered here. The formula for the absolute second trace belongs to the preceding independent conjecture.",
+      "source_statement": "OEIS A322844 revision 68, COMMENTS second conjecture, asks for zero trace of the kth exterior power of M(n) when k exceeds two."
+    },
+    "dependencies": "The target imports Mathlib. The signed coefficient interpretation is recorded in the manuscript, and the fixed upstream declaration provides the matching existing proof.",
+    "domains": "The row and column indices are Fin n, the matrix entries and characteristic coefficients are integers, and both n and k are natural numbers.",
+    "nonvacuity": "The guarded coefficient case includes n = k = 3 and all orders n ≥ k ≥ 3. At n = 2 and k = 3 the zero branch also occurs.",
+    "preparer": "site-publication-933911dd2cd7be60c79d3749a63bb270c55b4edc",
+    "reviewer": "site-review-lZqSW29C9-C0gALwVaY-5A38vBlODvoK8GrkcCek1sE",
+    "source_sha256": "47fcfe69aace4b300f7743f65e60e8ffcfaf3f9fc2650999b4dffd769a7afcd4",
+    "target_digest": "f82b2a6956de5f5e7de9daf8b0aab4773f74f8befff6847ce67d3bc0316dd78a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "OEIS A322844, revision 68, COMMENTS (%C), second conjecture, “For k > 2, the trace of the k-th exterior power of the matrix M(n) is equal to zero.” The preceding item defines M(n).",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia is credited in OEIS A322844, whose COMMENTS give the conjecture. TrureTuring proves vanishing for every natural number n and every k > 2 in D5.S3.Quantum.Matrix.SpeziaSerpentineHigherExteriorTrace.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4, using the characteristic coefficient with the zero value for k > n.",
+    "revision": "933911dd2cd7be60c79d3749a63bb270c55b4edc",
+    "sha256": "47fcfe69aace4b300f7743f65e60e8ffcfaf3f9fc2650999b4dffd769a7afcd4"
+  },
+  "source_digest": "47fcfe69aace4b300f7743f65e60e8ffcfaf3f9fc2650999b4dffd769a7afcd4",
+  "sources": {
+    "README.md": {
+      "sha256": "47fcfe69aace4b300f7743f65e60e8ffcfaf3f9fc2650999b4dffd769a7afcd4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef speziaSerpentineMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  if Odd (i.val + 1) then\n    ((j.val : ℤ) + 1) + (n : ℤ) * (((i.val : ℤ) + 1) - 1)\n  else\n    (n : ℤ) * ((i.val : ℤ) + 1) - ((j.val : ℤ) + 1) + 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 2 < k →\n    (if k ≤ n then (-1 : ℤ) ^ k * (speziaSerpentineMatrix n).charpoly.coeff (n - k) else 0) = 0\n",
+    "state": "preparing",
+    "target_digest": "f82b2a6956de5f5e7de9daf8b0aab4773f74f8befff6847ce67d3bc0316dd78a"
+  },
+  "target_id": "proposition"
+}
