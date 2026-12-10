@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111334-E0B7-SpeziaA322844SerpentineHigherExteriorTrace",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, let $M(n)$ be the $n\\times n$ integer matrix with entries given by the following formula for $1\\le i,j\\le n$.\n$$\nM(n)_{ij}=\n\\begin{cases}\nj+n(i-1), & i\\text{ odd},\\\\\nni-j+1, & i\\text{ even}.\n\\end{cases}\n$$\nIs it true that for every natural number $n$ and every natural number $k>2$,\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0 \\, ?\n$$",
+          "title": "Spezia’s higher exterior trace conjecture for the serpentine matrix",
+          "value": "The conjecture identifies which degrees of the characteristic polynomial can have nonzero coefficients. For $n\\ge 2$, the vanishing says that $x^{n-2}$ divides $\\chi_{M(n)}(x)$."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，设 $M(n)$ 为按下式定义的 $n\\times n$ 整数矩阵，其中 $1\\le i,j\\le n$。\n$$\nM(n)_{ij}=\n\\begin{cases}\nj+n(i-1), & i\\text{ 为奇数},\\\\\nni-j+1, & i\\text{ 为偶数}.\n\\end{cases}\n$$\n是否对每个自然数 $n$ 和每个大于 $2$ 的自然数 $k$ 都有\n$$\n\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^k M(n)\\right)=0 \\, ?\n$$",
+          "title": "Spezia 关于蛇形矩阵高阶外幂迹的猜想",
+          "value": "这条猜想限定了特征多项式中可能出现非零系数的次数。对 $n\\ge 2$，该结论等价于 $x^{n-2}$ 整除 $\\chi_{M(n)}(x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "OEIS A322844, revision 68, COMMENTS (%C), second conjecture, “For k > 2, the trace of the k-th exterior power of the matrix M(n) is equal to zero.” The preceding item defines M(n).",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia is credited in OEIS A322844, whose COMMENTS give the conjecture. TrureTuring proves vanishing for every natural number n and every k > 2 in D5.S3.Quantum.Matrix.SpeziaSerpentineHigherExteriorTrace.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4, using the characteristic coefficient with the zero value for k > n.",
+        "revision": "933911dd2cd7be60c79d3749a63bb270c55b4edc",
+        "sha256": "47fcfe69aace4b300f7743f65e60e8ffcfaf3f9fc2650999b4dffd769a7afcd4"
+      },
+      "state": "preparing",
+      "target_digest": "f82b2a6956de5f5e7de9daf8b0aab4773f74f8befff6847ce67d3bc0316dd78a"
+    }
+  }
 }
