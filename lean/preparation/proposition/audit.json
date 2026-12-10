@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0, Fin 0 supplies no row or column. For nonempty orders, the first index has source row number one and the index with value n − 1 has source row number n.",
+      "clause": "serpentine_entries",
+      "conclusion": "The odd branch is j + n(i − 1) and the even branch is ni − j + 1 after the one-based substitution, yielding the exact source matrix.",
+      "definitions": "The source row and column are i.val + 1 and j.val + 1. Odd tests the source row and the casts place both branch expressions in the integers.",
+      "dependencies": "This part uses the types Matrix and Fin, integer casts, and the natural predicate Odd provided through Mathlib. The parity branch is an explicit definition.",
+      "hypotheses": "The source index bounds specify which entries exist. Fin n enforces both bounds by typing, so there is no independent numerical hypothesis on either index.",
+      "nonvacuity": "Order two has rows numbered one and two and both valid columns. Thus each parity branch supplies actual matrix entries.",
+      "quantifiers": "The definition fixes an arbitrary natural matrix order n and assigns an entry to each row and column of Fin n, corresponding to the source range 1 through n.",
+      "scope_and_credit": "The entry formula is from OEIS A322844 COMMENTS line 202, which points to A317614. Both Spezia conjectures use this matrix family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two lies outside the strict guard. Degree three enters the conjecture, with n = 3 using the coefficient branch and n below three using the zero branch.",
+      "clause": "higher_vanishing",
+      "conclusion": "The selected trace value equals zero for every permitted pair. The question in the manuscript is registered as the positive vanishing proposition.",
+      "definitions": "The notation for the trace of the kth exterior power refers to the serpentine matrix and is represented by the signed coefficient with its above-dimension zero branch.",
+      "dependencies": "The frozen statement uses speziaSerpentineMatrix, Mathlib characteristic polynomials, and integer exponentiation. The upstream theorem supplies the proof separately.",
+      "hypotheses": "The sole propositional guard is the strict inequality 2 < k. The coefficient test k ≤ n chooses a value within the conclusion and imposes no additional premise.",
+      "nonvacuity": "The choice n = k = 3 satisfies the hypothesis and tests the signed constant coefficient of a nonempty matrix. More generally, n ≥ k ≥ 3 gives an unbounded domain of coefficient obligations.",
+      "quantifiers": "The proposition quantifies universally over the natural matrix order n and the natural exterior degree k. Both variables are unbounded.",
+      "scope_and_credit": "COMMENTS line 204 in OEIS A322844 states Spezia’s second conjecture. The first conjecture at line 202 asks for the absolute second exterior trace and has its own target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n the exponent is zero, so the target uses the constant coefficient multiplied by the sign (−1) to the kth power.",
+      "clause": "characteristic_coefficient",
+      "conclusion": "Lean computes exactly the signed coefficient at n − k in this branch and requires the resulting integer to equal zero.",
+      "definitions": "Mathlib Matrix.charpoly uses det(xI − M). The notation [x^m] extracts coefficient m, so the integer sign times coefficient n − k gives the kth exterior trace.",
+      "dependencies": "The standard exterior trace and characteristic coefficient identity explains the translation. The Lean target imports Mathlib and states the coefficient formulation directly.",
+      "hypotheses": "The test k ≤ n ensures that n minus k is a valid natural exponent without truncation. The exterior degree remains subject to the outer condition 2 < k.",
+      "nonvacuity": "At n = 4 and k = 3 the branch reads the coefficient of x, showing that coefficient extraction is used beyond the constant-term boundary.",
+      "quantifiers": "For every pair n and k in the stated conjecture, the coefficient interpretation applies whenever k is at most the matrix order n.",
+      "scope_and_credit": "The higher-trace conjecture is Spezia’s. The archive records the characteristic-coefficient convention as the formalization and the fixed TrureTuring claim reuses that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 every admitted k is larger than n and uses the zero branch. For positive n, k = n stays in the coefficient branch and k = n + 1 uses the zero branch whenever admitted.",
+      "clause": "above_dimension_zero",
+      "conclusion": "The trace value is assigned zero by the else branch, so the required equality in this case is the equality of zero with zero.",
+      "definitions": "For exterior degree above the module rank n, the exterior power of the rank-n free integer module is the zero module, whose endomorphism has trace zero.",
+      "dependencies": "The branch uses the natural comparison and integer zero in Lean. The vanishing of exterior powers above the rank explains the branch in the manuscript.",
+      "hypotheses": "The complementary test k > n determines the zero branch for each eligible k. It does not remove any pair from the universal proposition.",
+      "nonvacuity": "The pair n = 2 and k = 3 reaches the above-dimension branch, while n = k = 3 reaches the coefficient branch of the same universal proposition.",
+      "quantifiers": "The outer natural quantifiers include every k larger than n and include n = 0. The strict guard 2 < k remains part of the whole target.",
+      "scope_and_credit": "The README makes the standard zero-space convention explicit for Spezia’s question. The fixed upstream claim includes exactly the same above-dimension case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37a1268ffe15114bb876e7d6eea746ddb62c732767feb10738612895c68f16f2",
+  "repository": "lean4human/L4H-20261210-111334-E0B7-SpeziaA322844SerpentineHigherExteriorTrace",
+  "reviewer_operation": "site-review-lZqSW29C9-C0gALwVaY-5A38vBlODvoK8GrkcCek1sE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second conjecture in OEIS A322844 COMMENTS comprises the entire higher-order vanishing statement. The immediately preceding COMMENTS item defines the shared serpentine matrix, whose two row branches are included. The manuscript and target preserve the universal natural parameters, strict k > 2 guard, and zero conclusion, with a signed characteristic coefficient for k ≤ n and the standard zero exterior-power convention for k > n. Thus the natural-order reading, including dimensions zero and one if the preceding item is read as providing a positive-dimension context, adds only the zero-space instances. The separate absolute-value conjecture for degree two and its two equivalent descriptions are tracked under the companion problem.",
+  "source_digest": "47fcfe69aace4b300f7743f65e60e8ffcfaf3f9fc2650999b4dffd769a7afcd4",
+  "target_id": "proposition"
+}
